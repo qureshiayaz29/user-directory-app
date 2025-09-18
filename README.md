@@ -29,12 +29,6 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
 ## Deploy on Fly.io (Production)
 
 This project is prepared for Fly.io deployment using a Docker image and a persistent volume for SQLite.
@@ -43,14 +37,7 @@ This project is prepared for Fly.io deployment using a Docker image and a persis
 - Install Fly CLI: https://fly.io/docs/hands-on/install-flyctl/
 - Login: `fly auth login`
 
-### 1. Pick / set app name
-Edit `fly.toml` and set a unique value for `app` (e.g. `your-unique-users-app`). Or:
-```
-fly apps create your-unique-users-app
-```
-Update `fly.toml` `app = "your-unique-users-app"`.
-
-### 2. Create persistent volume (stores SQLite DB)
+### 1. Create persistent volume (stores SQLite DB)
 Choose a region (check `fly platform regions`), example `ams`:
 ```
 fly volumes create data_volume --size 1 --region ams
@@ -67,7 +54,7 @@ This builds the Docker image (using the provided `Dockerfile`) and starts the ma
 After deploy:
 ```
 fly status
-curl https://<app-name>.fly.dev/api/health
+curl https://user-directory-app.fly.dev/api/health
 ```
 You should receive JSON: `{ "ok": true, ... }`.
 
